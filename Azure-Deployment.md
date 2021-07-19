@@ -19,3 +19,16 @@
     * CENTER_NAME ("Alan Turing Institute")
     * DJANGO_SETTINGS_MODULE (`coldfront.config.settings`)
 1. Choose a custom start command of `python -m gunicorn --bind=0.0.0.0 --timeout 600 --chdir coldfront config.wsgi` (see [here](https://docs.microsoft.com/en-gb/azure/app-service/configure-language-python#container-startup-process)).
+
+# Load some data
+
+## Debugging
+
+If you encounter any problems with the steps below, you should be able to use the CLI or portal.azure.com to start an SSH session to your server. From there, you can run `python manage.py shell` to get a Django shell running. If you cannot even SSH, you may want to view the Docker build logs in the repo actions page.
+
+## Steps
+
+1. SSH to the web server.
+1. Run `python manage.py initial_setup`, which will create the db structure if your connection settings are correct. If they aren't now's the time to debug them. If a coldfront.db file appears, Coldfront is trying to use sqlite instead of PostgreSQL.
+1. Run `python manage.py load_test_data` if you would like some dummy data to play with.
+1. On the Azure page for your web app, click the URL, which should be something like [https://coldfront.azurewebsites.net](https://coldfront.azurewebsites.net).
